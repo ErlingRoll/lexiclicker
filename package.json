@@ -1,0 +1,20 @@
+{
+  "name": "lexiclicker",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @lexiclicker/backend\" \"npm run dev --workspace @lexiclicker/frontend\"",
+    "build": "npm run build --workspace @lexiclicker/models && npm run build --workspace @lexiclicker/api-client && npm run build --workspace @lexiclicker/backend && npm run build --workspace @lexiclicker/frontend",
+    "typecheck": "npm run build --workspace @lexiclicker/models && npm run build --workspace @lexiclicker/api-client && npm run typecheck --workspace @lexiclicker/backend && npm run typecheck --workspace @lexiclicker/frontend",
+    "lint": "npm run typecheck",
+    "test": "npm run test --workspaces",
+    "start": "npm run start --workspace @lexiclicker/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
